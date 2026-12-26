@@ -99,12 +99,14 @@ The site must feel like it was thoughtfully designed and built by a real human e
 ```
 
 ### Local Docker Preview, Builds & Figma Sync
+- **Runtime Guardrail (WSL)**: Do **NOT** install Node.js, npm, or frontend runtimes locally in WSL. Run all installs, dev servers, typechecks, linters, and builds inside the `node:22-alpine` Docker container via `docker compose`.
 - **Start dev server (Docker — no local Node needed)**: `docker compose up --build` → `http://127.0.0.1:3000/`
 - **Typecheck / Lint / Builds inside Docker**:
+  - `docker compose run --rm portfolio npm run build` (run before `typecheck` on clean checkouts so `.next/types` is generated)
   - `docker compose run --rm portfolio npm run typecheck`
   - `docker compose run --rm portfolio npm run lint`
-  - `docker compose run --rm portfolio npm run build` (Vercel / standard Next.js)
   - `docker compose run --rm portfolio npm run build:gh-pages` (static export to `out/` for GitHub Pages)
+- **Cleanup**: Run `docker compose down` when finished previewing so containers don't stay running in the background. Keep `.next/`, `out/`, and `*.tsbuildinfo` untracked.
 - **Figma capture mode** (for clean imports via `html.to.design` plugin):
   - `http://127.0.0.1:3000/?capture=1` — freezes parallax and waving hand at a clean pose and hides the fixed grain overlay.
   - `http://127.0.0.1:3000/?capture=1&modal=0` — opens the first Project Story modal for capture.
