@@ -1,0 +1,56 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "Warm Studio Editorial — Subin Robotics Portfolio",
+    "owner": "Subin Mohan Stanly Mohan",
+    "program": "M.Sc. Automation and Robotics, TU Dortmund University",
+    "aesthetic": "Human-crafted warm studio dark with standalone waving avatar, wordless visual project cards, and subtle scroll/cursor parallax",
+    "figmaReference": {
+      "fileKey": "sCMoq0lLfiLgT4TYZLk1Xb",
+      "fileUrl": "https://www.figma.com/design/sCMoq0lLfiLgT4TYZLk1Xb"
+    }
+  },
+  "avatar": {
+    "fullAsset": "assets/avatar-waving.png",
+    "bodyLayer": "assets/avatar-body.png",
+    "wavingHandLayer": "assets/avatar-hand.png",
+    "dimensions": { "width": 466, "height": 1026 },
+    "wristTransformOrigin": { "x": "17.33%", "y": "32.18%" },
+    "containerBox": false,
+    "pedestal": false
+  },
+  "color": {
+    "bg": {
+      "canvas": { "value": "#111113", "cssVar": "--bg" },
+      "surface": { "value": "#18181B", "cssVar": "--surface" },
+      "surfaceElevated": { "value": "#202024", "cssVar": "--surface-elevated" }
+    },
+    "border": {
+      "subtle": { "value": "rgba(243, 241, 236, 0.09)", "cssVar": "--border" },
+      "strong": { "value": "rgba(243, 241, 236, 0.18)", "cssVar": "--border-strong" }
+    },
+    "text": {
+      "primary": { "value": "#F3F1EC", "cssVar": "--ink" },
+      "secondary": { "value": "#A29E96", "cssVar": "--ink-secondary" },
+      "muted": { "value": "#706C65", "cssVar": "--ink-muted" }
+    },
+    "accent": {
+      "crimson": { "value": "#E0454A", "cssVar": "--accent", "note": "Echoes the red zip-up hoodie on Subin's avatar" },
+      "crimsonSoft": { "value": "rgba(224, 69, 74, 0.14)", "cssVar": "--accent-soft" },
+      "sage": { "value": "#68B984", "cssVar": "--sage", "note": "Subtle availability dot only" }
+    }
+  },
+  "typography": {
+    "display": "'Instrument Serif', Georgia, serif",
+    "sans": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "parallax": {
+    "heroAmbient": { "scroll": -0.16, "cursorPx": -18 },
+    "heroAvatar": { "scroll": -0.08, "cursorPx": 16 },
+    "heroCopy": { "scroll": 0.04, "cursorPx": 0 },
+    "workLeftColumn": { "scroll": -0.05 },
+    "workRightColumn": { "scroll": 0.06, "staggerTopPx": 84 },
+    "reducedMotion": "Disables parallax transforms and hand-wave keyframes"
+  }
+}

@@ -1,3 +1,0 @@
-# Intro
-
-Just my Portfolio...
