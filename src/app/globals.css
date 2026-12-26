@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #111113;
+  --surface: #18181b;
+  --surface-elevated: #202024;
+  --border: rgba(243, 241, 236, 0.09);
+  --border-strong: rgba(243, 241, 236, 0.18);
+
+  --ink: #f3f1ec;
+  --ink-secondary: #a29e96;
+  --ink-muted: #706c65;
+
+  --accent: #e0454a;
+  --accent-soft: rgba(224, 69, 74, 0.14);
+  --sage: #68b984;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-sage: var(--sage);
+  --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Tactile analog film grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.serif-italic {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Ambient Hero Glow */
+.ambient-glow {
+  background: radial-gradient(
+    circle,
+    rgba(224, 69, 74, 0.11) 0%,
+    rgba(243, 241, 236, 0.03) 42%,
+    transparent 72%
+  );
+  filter: blur(24px);
+}
+
+/* Standalone Waving Avatar — exact wrist pivot behind red hoodie cuff */
+.avatar-figure {
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.5));
+  transition: transform 0.45s var(--ease-out);
+}
+
+.avatar-figure:hover {
+  transform: translateY(-4px);
+}
+
+.avatar-hand {
+  transform-origin: 17.33% 32.18%;
+  animation: waveHello 4.2s ease-in-out infinite;
+}
+
+.avatar-figure:hover .avatar-hand,
+.avatar-figure.is-waving .avatar-hand {
+  animation: waveActive 1.05s ease-in-out infinite;
+}
+
+.avatar-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.62) 0%,
+    transparent 72%
+  );
+}
+
+@keyframes waveHello {
+  0%, 100% { transform: rotate(0deg); }
+  8%       { transform: rotate(-13deg); }
+  16%      { transform: rotate(12deg); }
+  24%      { transform: rotate(-11deg); }
+  32%      { transform: rotate(8deg); }
+  42%      { transform: rotate(0deg); }
+}
+
+@keyframes waveActive {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-15deg); }
+  55%      { transform: rotate(14deg); }
+  80%      { transform: rotate(-10deg); }
+}
+
+/* Smooth Project Card Hover Lift */
+.project-card {
+  transition:
+    transform 0.55s var(--ease-out),
+    border-color 0.35s ease,
+    box-shadow 0.55s var(--ease-out);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(243, 241, 236, 0.22);
+  box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.65);
+}
+
+.project-card .card-artwork {
+  transition: transform 0.7s var(--ease-out);
+}
+
+.project-card:hover .card-artwork {
+  transform: scale(1.035);
+}
+
+/* Clean Figma html.to.design capture mode (?capture=1) */
+body.capture-mode .grain-overlay {
+  display: none;
+}
+
+body.capture-mode .avatar-hand {
+  animation: none !important;
+  transform: rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-hand {
+    animation: none !important;
+  }
+  .project-card,
+  .project-card .card-artwork,
+  .avatar-figure {
+    transition: none !important;
+  }
+}
