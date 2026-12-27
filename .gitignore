@@ -6,12 +6,14 @@ Thumbs.db
 *.swp
 *.swo
 
-# Dependencies & Build (for future framework setup)
+# Dependencies & Build
 node_modules/
+.next/
+out/
 dist/
 build/
-.next/
-.astro/
+next-env.d.ts
+*.tsbuildinfo
 
 # Environment & Logs
 .env

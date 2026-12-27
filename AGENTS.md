@@ -79,22 +79,37 @@ The site must feel like it was thoughtfully designed and built by a real human e
 /home/subin/portfolio/
 ├── AGENTS.md                           # This file
 ├── design-tokens.json                  # Canonical palette, typography, avatar & parallax tokens
-├── index.html                          # Portfolio markup & wordless visual project cards
-├── styles.css                          # Warm studio dark styling, waving keyframes & responsive rules
-├── main.js                             # Smooth rAF scroll/cursor parallax, wave trigger & modal logic
-├── .gitignore
-└── assets/
-    ├── avatar-body.png                 # Waving avatar body layer (front)
-    ├── avatar-hand.png                 # Waving avatar right hand layer (pivots behind cuff)
-    ├── avatar-waving.png               # Combined transparent waving avatar
-    └── avatar-fullbody-transparent.png # Original standing cutout
+├── Dockerfile                          # Multi-stage Node 22 Alpine container (dev, builder, runner)
+├── docker-compose.yml                  # Local Dockerized dev workflow (binds 127.0.0.1:3000)
+├── next.config.ts                      # Dual Vercel / GitHub Pages (GITHUB_PAGES=true) config
+├── package.json                        # Next.js App Router + TypeScript + Tailwind CSS v4
+├── public/assets/
+│   ├── avatar-body.png                 # Waving avatar body layer (front)
+│   ├── avatar-hand.png                 # Waving avatar right hand layer (pivots behind cuff)
+│   ├── avatar-waving.png               # Combined transparent waving avatar
+│   └── avatar-fullbody-transparent.png # Original standing cutout
+└── src/
+    ├── app/
+    │   ├── globals.css                 # Tailwind v4 @theme tokens, grain overlay & wave keyframes
+    │   ├── layout.tsx                  # next/font/google self-hosted fonts & metadata
+    │   └── page.tsx                    # Portfolio composition
+    ├── components/                     # Navbar, Hero, ParallaxController, SelectedWork, ProjectModal, etc.
+    ├── data/portfolio.ts               # Typed content & placeholders (swap real projects/links here)
+    └── lib/assets.ts                   # basePath-aware asset URL helper
 ```
 
-### Local Preview & Figma Sync
-- **Local server**: `python3 -m http.server 8765 --bind 127.0.0.1` → `http://127.0.0.1:8765/`
+### Local Docker Preview, Builds & Figma Sync
+- **Runtime Guardrail (WSL)**: Do **NOT** install Node.js, npm, or frontend runtimes locally in WSL. Run all installs, dev servers, typechecks, linters, and builds inside the `node:22-alpine` Docker container via `docker compose`.
+- **Start dev server (Docker — no local Node needed)**: `docker compose up --build` → `http://127.0.0.1:3000/`
+- **Typecheck / Lint / Builds inside Docker**:
+  - `docker compose run --rm portfolio npm run build` (run before `typecheck` on clean checkouts so `.next/types` is generated)
+  - `docker compose run --rm portfolio npm run typecheck`
+  - `docker compose run --rm portfolio npm run lint`
+  - `docker compose run --rm portfolio npm run build:gh-pages` (static export to `out/` for GitHub Pages)
+- **Cleanup**: Run `docker compose down` when finished previewing so containers don't stay running in the background. Keep `.next/`, `out/`, and `*.tsbuildinfo` untracked.
 - **Figma capture mode** (for clean imports via `html.to.design` plugin):
-  - `http://127.0.0.1:8765/?capture=1` — freezes parallax and waving hand at a clean pose and hides the fixed grain overlay.
-  - `http://127.0.0.1:8765/?capture=1&modal=0` — opens the first Project Story modal for capture.
+  - `http://127.0.0.1:3000/?capture=1` — freezes parallax and waving hand at a clean pose and hides the fixed grain overlay.
+  - `http://127.0.0.1:3000/?capture=1&modal=0` — opens the first Project Story modal for capture.
 - **Figma File**: `https://www.figma.com/design/sCMoq0lLfiLgT4TYZLk1Xb` (Starter plan).
 
 ### Git & Deployment Conventions
