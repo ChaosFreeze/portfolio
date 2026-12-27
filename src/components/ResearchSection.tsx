@@ -41,7 +41,7 @@ export function ResearchSection() {
                 aria-hidden="true"
                 className="hidden text-[1.25rem] text-ink-muted transition-all duration-200 group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:text-accent sm:inline-block"
               >
-                &nearr;
+                ↗
               </span>
             </a>
           ))}
