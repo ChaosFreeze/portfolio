@@ -36,7 +36,7 @@ export function ContactSection() {
                 rel={link.external ? 'noreferrer' : undefined}
                 className="w-fit border-b border-transparent pb-0.5 text-ink transition-colors duration-200 hover:border-accent"
               >
-                {link.displayText} &nearr;
+                {link.displayText} ↗
               </a>
             ))}
           </div>
