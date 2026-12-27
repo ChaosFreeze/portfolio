@@ -82,30 +82,41 @@ The site must feel like it was thoughtfully designed and built by a real human e
 ├── Dockerfile                          # Multi-stage Node 22 Alpine container (dev, builder, runner)
 ├── docker-compose.yml                  # Local Dockerized dev workflow (binds 127.0.0.1:3000)
 ├── next.config.ts                      # Dual Vercel / GitHub Pages (GITHUB_PAGES=true) config
-├── package.json                        # Next.js App Router + TypeScript + Tailwind CSS v4
+├── package.json                        # Next.js App Router + TypeScript + Tailwind CSS v4 + Vitest
+├── vitest.config.ts                    # Vitest + React Testing Library (jsdom) config
 ├── public/assets/
 │   ├── avatar-body.png                 # Waving avatar body layer (front)
 │   ├── avatar-hand.png                 # Waving avatar right hand layer (pivots behind cuff)
 │   ├── avatar-waving.png               # Combined transparent waving avatar
 │   └── avatar-fullbody-transparent.png # Original standing cutout
-└── src/
-    ├── app/
-    │   ├── globals.css                 # Tailwind v4 @theme tokens, grain overlay & wave keyframes
-    │   ├── layout.tsx                  # next/font/google self-hosted fonts & metadata
-    │   └── page.tsx                    # Portfolio composition
-    ├── components/                     # Navbar, Hero, ParallaxController, SelectedWork, ProjectModal, etc.
-    ├── data/portfolio.ts               # Typed content & placeholders (swap real projects/links here)
-    └── lib/assets.ts                   # basePath-aware asset URL helper
+├── src/
+│   ├── app/
+│   │   ├── blog/                       # Blog index (/blog) and SSG article pages (/blog/[slug])
+│   │   ├── globals.css                 # Tailwind v4 @theme tokens, grain overlay & wave keyframes
+│   │   ├── layout.tsx                  # next/font/google self-hosted fonts & metadata
+│   │   └── page.tsx                    # Portfolio composition
+│   ├── components/                     # Navbar, Hero, ParallaxController, SelectedWork, BlogList, etc.
+│   ├── data/                           # portfolio.ts & blog.ts typed content & placeholders
+│   └── lib/assets.ts                   # basePath-aware asset URL helper
+└── tests/
+    ├── setup.ts                        # Testing Library & jsdom setup
+    ├── unit/                           # Unit tests (helpers, data invariants, isolated components)
+    └── integration/                    # Integration tests (full page & multi-component user flows)
 ```
 
+### Testing Policy (Mandatory)
+- **Always create tests for new or modified code**: Every new feature, route, component, helper, or bug fix must include corresponding unit tests (`tests/unit/`) and/or integration tests (`tests/integration/`).
+- **Test first, before running**: Always run the test suite inside Docker (`docker compose run --rm portfolio npm test`) and confirm all tests pass **before** starting the dev server (`docker compose up`), running production builds, or previewing changes.
+
 ### Local Docker Preview, Builds & Figma Sync
-- **Runtime Guardrail (WSL)**: Do **NOT** install Node.js, npm, or frontend runtimes locally in WSL. Run all installs, dev servers, typechecks, linters, and builds inside the `node:22-alpine` Docker container via `docker compose`.
-- **Start dev server (Docker — no local Node needed)**: `docker compose up --build` → `http://127.0.0.1:3000/`
-- **Typecheck / Lint / Builds inside Docker**:
+- **Runtime Guardrail (WSL)**: Do **NOT** install Node.js, npm, or frontend runtimes locally in WSL. Run all installs, tests, dev servers, typechecks, linters, and builds inside the `node:22-alpine` Docker container via `docker compose`.
+- **Tests / Typecheck / Lint / Builds inside Docker** (run tests first):
+  - `docker compose run --rm portfolio npm test` (or `npm run test:unit` / `npm run test:integration`)
   - `docker compose run --rm portfolio npm run build` (run before `typecheck` on clean checkouts so `.next/types` is generated)
   - `docker compose run --rm portfolio npm run typecheck`
   - `docker compose run --rm portfolio npm run lint`
   - `docker compose run --rm portfolio npm run build:gh-pages` (static export to `out/` for GitHub Pages)
+- **Start dev server (Docker — after tests pass)**: `docker compose up --build` → `http://127.0.0.1:3000/`
 - **Cleanup**: Run `docker compose down` when finished previewing so containers don't stay running in the background. Keep `.next/`, `out/`, and `*.tsbuildinfo` untracked.
 - **Figma capture mode** (for clean imports via `html.to.design` plugin):
   - `http://127.0.0.1:3000/?capture=1` — freezes parallax and waving hand at a clean pose and hides the fixed grain overlay.

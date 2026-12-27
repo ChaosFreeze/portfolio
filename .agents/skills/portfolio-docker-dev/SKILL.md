@@ -22,14 +22,15 @@ docker compose build
 docker compose run --rm portfolio npm install --package-lock-only
 ```
 
-## 2. Full Verification Suite (Run Before Committing)
-Run `build` before `typecheck` on clean checkouts so `.next/types` is generated:
+## 2. Full Verification Suite (Run Tests First, Before Running/Committing)
+Always run the test suite first, and run `build` before `typecheck` on clean checkouts so `.next/types` is generated:
 
 ```bash
-docker compose run --rm portfolio sh -c "npm run build && npm run typecheck && npm run lint && npm run build:gh-pages"
+docker compose run --rm portfolio sh -c "npm test && npm run build && npm run typecheck && npm run lint && npm run build:gh-pages"
 ```
 
 Verify:
+- `npm test` passes all unit (`tests/unit/`) and integration (`tests/integration/`) tests first.
 - `npm run build` exits 0 (Vercel / standard Next.js target).
 - `npm run typecheck` (`tsc --noEmit`) and `npm run lint` (`eslint .`) exit 0.
 - `npm run build:gh-pages` outputs `out/index.html` and `out/assets/avatar-*.png`.

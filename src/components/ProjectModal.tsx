@@ -107,7 +107,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             rel="noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-[26px] py-[13px] text-[0.94rem] font-semibold text-[#111113] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
           >
-            View on GitHub &nearr;
+            View on GitHub ↗
           </a>
           <a
             href="#contact"
